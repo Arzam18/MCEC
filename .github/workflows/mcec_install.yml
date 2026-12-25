@@ -34,43 +34,47 @@ jobs:
           root = Path(".").resolve()
 
           with zipfile.ZipFile(archive, "r") as z:
-              entries = []
+              files_to_extract = []
 
               for item in z.infolist():
-                  path = PurePosixPath(item.filename)
+                  name = item.filename.replace("\\", "/")
+                  path = PurePosixPath(name)
 
                   if path.is_absolute() or ".." in path.parts:
-                      raise RuntimeError(
-                          f"Unsafe ZIP path: {item.filename}"
-                      )
+                      raise RuntimeError(f"Unsafe ZIP path: {name}")
 
-                  target = (root / item.filename).resolve()
+                  target = root.joinpath(*path.parts).resolve()
 
                   if target != root and root not in target.parents:
-                      raise RuntimeError(
-                          f"Unsafe extraction path: {item.filename}"
-                      )
+                      raise RuntimeError(f"Unsafe ZIP path: {name}")
 
-                  normalized = item.filename.replace("\\", "/").lstrip("./")
+                  parts = path.parts
 
-                  if normalized.startswith(".github/workflows/"):
-                      print(f"Skipping workflow: {item.filename}")
+                  # Skip all workflow files in the ZIP.
+                  # Preserve the workflows already in GitHub.
+                  is_workflow = any(
+                      parts[i:i+2] == (".github", "workflows")
+                      for i in range(len(parts) - 1)
+                  )
+
+                  if is_workflow:
+                      print(f"SKIPPED workflow: {name}")
                       continue
 
-                  entries.append(item)
+                  files_to_extract.append((item, path))
 
-              for item in entries:
+              for item, path in files_to_extract:
                   if item.is_dir():
                       continue
 
-                  target = root / item.filename
+                  target = root.joinpath(*path.parts)
                   target.parent.mkdir(parents=True, exist_ok=True)
 
                   with z.open(item) as source:
                       target.write_bytes(source.read())
 
-          print("MCEC package extracted.")
-          print("Existing GitHub workflows were preserved.")
+          print("MCEC package extracted successfully.")
+          print("Workflow files were excluded.")
           PY
 
       - name: Verify installed files
