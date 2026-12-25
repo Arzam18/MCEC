@@ -1,0 +1,20 @@
+{
+  "season_id": "Season_3",
+  "status": "completed",
+  "current_stage": null,
+  "last_stage": "10_Fringe",
+  "results_locked": true,
+  "completed_at": null,
+  "stage_status": {
+    "01_gateway": "completed",
+    "02_Entry_league": "completed",
+    "03_League4": "completed",
+    "04_League_3": "completed",
+    "05_League_2": "completed",
+    "06_league_1": "completed",
+    "07_Main_League": "completed",
+    "08_Semifinal": "completed",
+    "09_Final": "completed",
+    "10_Fringe": "completed"
+  }
+}

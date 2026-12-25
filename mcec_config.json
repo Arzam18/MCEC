@@ -1,0 +1,6 @@
+{
+  "active_season": "Season_4",
+  "seasons_directory": "Seasons",
+  "results_directory": "results",
+  "description": "Change active_season when a new season becomes active."
+}

@@ -1,0 +1,10 @@
+{
+  "season_id": "Season_4",
+  "status": "ongoing",
+  "current_stage": null,
+  "last_stage": null,
+  "results_locked": false,
+  "completed_at": null,
+  "stage_status": {},
+  "instructions": "Create any new stage folder under main/, then set current_stage to that folder name. Numeric prefixes are recommended for display order, but are not required."
+}
