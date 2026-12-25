@@ -6,7 +6,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   install:
@@ -17,7 +16,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ github.token }}
 
       - name: Locate modified ZIP
         run: |
@@ -26,15 +24,18 @@ jobs:
             exit 1
           fi
 
-      - name: Validate ZIP contents
+      - name: Validate and extract package
         run: |
           python - <<'PY'
           import zipfile
-          from pathlib import PurePosixPath
+          from pathlib import Path, PurePosixPath
 
-          archive = "MCEC-Modified.zip"
+          archive = Path("MCEC-Modified.zip")
+          root = Path(".").resolve()
 
           with zipfile.ZipFile(archive, "r") as z:
+              entries = []
+
               for item in z.infolist():
                   path = PurePosixPath(item.filename)
 
@@ -43,31 +44,33 @@ jobs:
                           f"Unsafe ZIP path: {item.filename}"
                       )
 
-              print("ZIP validation successful.")
-              print(f"Files found: {len(z.namelist())}")
-          PY
-
-      - name: Extract modified files
-        run: |
-          python - <<'PY'
-          import zipfile
-          from pathlib import Path
-
-          archive = Path("MCEC-Modified.zip").resolve()
-          root = Path(".").resolve()
-
-          with zipfile.ZipFile(archive, "r") as z:
-              for item in z.infolist():
                   target = (root / item.filename).resolve()
 
                   if target != root and root not in target.parents:
                       raise RuntimeError(
-                          f"Unsafe ZIP path: {item.filename}"
+                          f"Unsafe extraction path: {item.filename}"
                       )
 
-              z.extractall(root)
+                  normalized = item.filename.replace("\\", "/").lstrip("./")
 
-          print("MCEC files extracted successfully.")
+                  if normalized.startswith(".github/workflows/"):
+                      print(f"Skipping workflow: {item.filename}")
+                      continue
+
+                  entries.append(item)
+
+              for item in entries:
+                  if item.is_dir():
+                      continue
+
+                  target = root / item.filename
+                  target.parent.mkdir(parents=True, exist_ok=True)
+
+                  with z.open(item) as source:
+                      target.write_bytes(source.read())
+
+          print("MCEC package extracted.")
+          print("Existing GitHub workflows were preserved.")
           PY
 
       - name: Verify installed files
@@ -76,12 +79,12 @@ jobs:
           test -f Manual.md
           test -f mcec_pipeline.py
           test -f mcec_config.json
-          test -f .github/workflows/mcec_finalize.yml
-          test -f .github/workflows/mcec_update_stats.yml
+          test -d results/Season_3
+          test -d Seasons/Season_4
 
           echo "Required MCEC files verified."
 
-      - name: Validate Python files
+      - name: Validate Python scripts
         run: |
           python -m compileall -q \
             generate_stats.py \
@@ -93,24 +96,10 @@ jobs:
             mcec_pipeline.py \
             mcec_site.py
 
-      - name: Validate workflow YAML files
-        run: |
-          python -m pip install pyyaml
-
-          python - <<'PY'
-          import yaml
-          from pathlib import Path
-
-          for path in Path(".github/workflows").glob("*.yml"):
-              with path.open(encoding="utf-8") as f:
-                  yaml.safe_load(f)
-              print(f"Valid: {path}")
-          PY
-
       - name: Remove uploaded ZIP
         run: rm MCEC-Modified.zip
 
-      - name: Commit and push modified files
+      - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email \
