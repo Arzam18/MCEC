@@ -1,0 +1,126 @@
+
+name: Install Modified MCEC Package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  workflows: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ github.token }}
+
+      - name: Locate modified ZIP
+        run: |
+          if [ ! -f "MCEC-Modified.zip" ]; then
+            echo "::error::MCEC-Modified.zip not found in repository root."
+            exit 1
+          fi
+
+      - name: Validate ZIP contents
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import PurePosixPath
+
+          archive = "MCEC-Modified.zip"
+
+          with zipfile.ZipFile(archive, "r") as z:
+              for item in z.infolist():
+                  path = PurePosixPath(item.filename)
+
+                  if path.is_absolute() or ".." in path.parts:
+                      raise RuntimeError(
+                          f"Unsafe ZIP path: {item.filename}"
+                      )
+
+              print("ZIP validation successful.")
+              print(f"Files found: {len(z.namelist())}")
+          PY
+
+      - name: Extract modified files
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          archive = Path("MCEC-Modified.zip").resolve()
+          root = Path(".").resolve()
+
+          with zipfile.ZipFile(archive, "r") as z:
+              for item in z.infolist():
+                  target = (root / item.filename).resolve()
+
+                  if target != root and root not in target.parents:
+                      raise RuntimeError(
+                          f"Unsafe ZIP path: {item.filename}"
+                      )
+
+              z.extractall(root)
+
+          print("MCEC files extracted successfully.")
+          PY
+
+      - name: Verify installed files
+        run: |
+          test -f README.md
+          test -f Manual.md
+          test -f mcec_pipeline.py
+          test -f mcec_config.json
+          test -f .github/workflows/mcec_finalize.yml
+          test -f .github/workflows/mcec_update_stats.yml
+
+          echo "Required MCEC files verified."
+
+      - name: Validate Python files
+        run: |
+          python -m compileall -q \
+            generate_stats.py \
+            generate_stats_2.py \
+            generate_stats_3.py \
+            generate_stats_4.py \
+            mcec_admin.py \
+            mcec_common.py \
+            mcec_pipeline.py \
+            mcec_site.py
+
+      - name: Validate workflow YAML files
+        run: |
+          python -m pip install pyyaml
+
+          python - <<'PY'
+          import yaml
+          from pathlib import Path
+
+          for path in Path(".github/workflows").glob("*.yml"):
+              with path.open(encoding="utf-8") as f:
+                  yaml.safe_load(f)
+              print(f"Valid: {path}")
+          PY
+
+      - name: Remove uploaded ZIP
+        run: rm MCEC-Modified.zip
+
+      - name: Commit and push modified files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+          else
+            git commit -m "Install modified MCEC repository files"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
