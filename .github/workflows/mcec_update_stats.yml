@@ -1,0 +1,57 @@
+name: Update MCEC Statistics
+
+on:
+  push:
+    paths:
+      - 'Seasons/**.pgn'
+      - 'Seasons/**/*.pgn'
+      - 'Seasons/**.zip'
+      - 'Seasons/**/*.zip'
+      - 'Seasons/**/season.json'
+      - 'mcec_*.py'
+      - 'generate_stats*.py'
+      - 'requirements.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mcec-statistics-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run MCEC statistics pipeline
+        run: python mcec_pipeline.py
+
+      - name: Commit generated results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results README.md MCEC_Season_3_Global_Ranking.md Seasons
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+          else
+            git commit -m "Update MCEC tournament statistics"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
