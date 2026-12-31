@@ -1,0 +1,131 @@
+[Event "MCEC Season 4 New Comer"]
+[Site "DroidFish"]
+[Date "2026.11.12"]
+[Round "1.1"]
+[White "Zoomies 5.7"]
+[Black "Endspiel 2.2.0"]
+[Result "1/2-1/2"]
+[TimeControl "60+1.00000"]
+[EventType "round robin"]
+[Opening "C46"]
+[Termination "threefold repetition"]
+[PlyCount "106"]
+
+1. e4 e5 2. Nf3 Nc6 3. Nc3 g6 4. d4 exd4 5. Nxd4 Bg7 6. Be3 Nge7 7. Qd2 d6 8.
+Nxc6 Nxc6 9. Bg5 {Eval: +0.73 Depth: 15 Nodes: 405K NPS: 112K Clock: 0:46.9
+Time: 0:14.0 W:47% D:21% L:32%} 9... f6 {Eval: +0.47 Depth: 18 Nodes: 383K NPS:
+160K Clock: 0:57.9 Time: 0:03.0 W:42% D:25% L:33%} 10. Bh6 {Eval: +0.61 Depth:
+12 Nodes: 45K NPS: 82K Clock: 0:46.3 Time: 0:01.6 W:45% D:23% L:32%} 10... Bxh6
+{Eval: +0.76 Depth: 18 Nodes: 232K NPS: 173K Clock: 0:56.2 Time: 0:02.6 W:47%
+D:21% L:32%} 11. Qxh6 {Eval: +0.54 Depth: 15 Nodes: 150K NPS: 82K Clock: 0:44.7
+Time: 0:02.6 W:44% D:24% L:32%} 11... Qe7 {Eval: +0.89 Depth: 18 Nodes: 278K
+NPS: 172K Clock: 0:53.4 Time: 0:03.8 W:49% D:20% L:31%} 12. O-O-O {Eval: +0.78
+Depth: 13 Nodes: 38K NPS: 79K Clock: 0:44.3 Time: 0:01.3 W:47% D:21% L:32%}
+12... Be6 {Eval: +0.80 Depth: 18 Nodes: 494K NPS: 178K Clock: 0:49.8 Time:
+0:04.6 W:48% D:21% L:31%} 13. Bb5 {Eval: +0.87 Depth: 12 Nodes: 124K NPS: 82K
+Clock: 0:43.6 Time: 0:01.7 W:49% D:20% L:31%} 13... O-O-O {Eval: +0.54 Depth:
+17 Nodes: 214K NPS: 187K Clock: 0:48.6 Time: 0:02.1 W:44% D:24% L:32%} 14. Qe3
+{Eval: +0.61 Depth: 12 Nodes: 116K NPS: 84K Clock: 0:42.9 Time: 0:01.6 W:45%
+D:23% L:32%} 14... Kb8 {Eval: +0.35 Depth: 18 Nodes: 268K NPS: 185K Clock:
+0:46.5 Time: 0:03.0 W:40% D:26% L:34%} 15. Bxc6 {Eval: +0.58 Depth: 13 Nodes:
+44K NPS: 81K Clock: 0:42.6 Time: 0:01.3 W:44% D:23% L:33%} 15... bxc6 {Eval:
++0.21 Depth: 16 Nodes: 246K NPS: 199K Clock: 0:44.3 Time: 0:03.1 W:38% D:28%
+L:34%} 16. Rd4 {Eval: +0.58 Depth: 13 Nodes: 72K NPS: 83K Clock: 0:41.9 Time:
+0:01.6 W:44% D:23% L:33%} 16... Bc8 {Eval: +0.26 Depth: 17 Nodes: 340K NPS:
+192K Clock: 0:40.6 Time: 0:04.7 W:39% D:28% L:33%} 17. Ra4 {Eval: +0.54 Depth:
+14 Nodes: 57K NPS: 83K Clock: 0:36.7 Time: 0:06.2 W:44% D:24% L:32%} 17... a6
+{Eval: +0.17 Depth: 14 Nodes: 150K NPS: 198K Clock: 0:38.9 Time: 0:02.6 W:37%
+D:29% L:34%} 18. Re1 {Eval: +0.44 Depth: 13 Nodes: 134K NPS: 84K Clock: 0:32.9
+Time: 0:04.7 W:42% D:25% L:33%} 18... Rhe8 {Eval: +0.20 Depth: 14 Nodes: 297K
+NPS: 193K Clock: 0:37.4 Time: 0:02.4 W:38% D:29% L:33%} 19. Qd3 {Eval: +0.22
+Depth: 13 Nodes: 375K NPS: 86K Clock: 0:26.9 Time: 0:06.9 W:38% D:28% L:34%}
+19... f5 {Eval: -0.02 Depth: 15 Nodes: 256K NPS: 188K Clock: 0:36.5 Time:
+0:01.9 W:34% D:32% L:34%} 20. Re3 {Eval: +0.09 Depth: 11 Nodes: 98K NPS: 87K
+Clock: 0:24.8 Time: 0:03.1 W:36% D:30% L:34%} 20... fxe4 {Eval: +0.13 Depth: 14
+Nodes: 111K NPS: 193K Clock: 0:34.9 Time: 0:02.5 W:36% D:30% L:34%} 21. Rb4+
+{Eval: +0.26 Depth: 12 Nodes: 199K NPS: 87K Clock: 0:22.3 Time: 0:03.4 W:39%
+D:28% L:33%} 21... Ka8 {Eval: +0.10 Depth: 15 Nodes: 247K NPS: 178K Clock:
+0:34.0 Time: 0:01.9 W:36% D:30% L:34%} 22. Rbxe4 {Eval: +0.15 Depth: 12 Nodes:
+91K NPS: 88K Clock: 0:21.1 Time: 0:02.2 W:37% D:29% L:34%} 22... Qf8 {Eval:
++0.13 Depth: 17 Nodes: 299K NPS: 189K Clock: 0:31.4 Time: 0:03.5 W:36% D:30%
+L:34%} 23. Rf3 {Eval: +0.19 Depth: 12 Nodes: 59K NPS: 85K Clock: 0:17.9 Time:
+0:04.2 W:38% D:29% L:33%} 23... Qg8 {Eval: +0.07 Depth: 18 Nodes: 205K NPS:
+185K Clock: 0:30.8 Time: 0:01.6 W:35% D:31% L:34%} 24. b3 {Eval: +0.09 Depth:
+10 Nodes: 116K NPS: 86K Clock: 0:17.1 Time: 0:01.8 W:36% D:30% L:34%} 24...
+Rxe4 {Eval: +0.05 Depth: 15 Nodes: 263K NPS: 185K Clock: 0:29.2 Time: 0:02.5
+W:35% D:31% L:34%} 25. Nxe4 {Eval: +0.08 Depth: 11 Nodes: 51K NPS: 85K Clock:
+0:17.3 Time: 0:00.7 W:35% D:31% L:34%} 25... c5 {Eval: -0.13 Depth: 15 Nodes:
+229K NPS: 186K Clock: 0:28.2 Time: 0:02.0 W:34% D:30% L:36%} 26. Re3 {Eval:
++0.06 Depth: 10 Nodes: 43K NPS: 82K Clock: 0:17.6 Time: 0:00.7 W:35% D:31%
+L:34%} 26... Qf8 {Eval: -0.07 Depth: 15 Nodes: 204K NPS: 197K Clock: 0:25.9
+Time: 0:03.3 W:34% D:31% L:35%} 27. g3 {Eval: +0.03 Depth: 13 Nodes: 213K NPS:
+87K Clock: 0:14.4 Time: 0:04.1 W:35% D:31% L:34%} 27... Kb8 {Eval: -0.06 Depth:
+13 Nodes: 91K NPS: 186K Clock: 0:25.8 Time: 0:01.0 W:34% D:31% L:35%} 28. Qc3
+{Eval: +0.01 Depth: 11 Nodes: 45K NPS: 82K Clock: 0:14.5 Time: 0:00.9 W:34%
+D:32% L:34%} 28... Re8 {Eval: +0.04 Depth: 16 Nodes: 158K NPS: 190K Clock:
+0:25.5 Time: 0:01.2 W:35% D:31% L:34%} 29. h4 {Eval: +0.11 Depth: 14 Nodes:
+210K NPS: 88K Clock: 0:12.4 Time: 0:03.0 W:36% D:30% L:34%} 29... Bb7 {Eval:
++0.03 Depth: 14 Nodes: 81K NPS: 203K Clock: 0:25.0 Time: 0:01.5 W:35% D:31%
+L:34%} 30. Nd2 {Eval: -0.05 Depth: 14 Nodes: 200K NPS: 87K Clock: 0:10.3 Time:
+0:03.0 W:34% D:31% L:35%} 30... Rxe3 {Eval: +0.06 Depth: 16 Nodes: 220K NPS:
+211K Clock: 0:24.2 Time: 0:01.7 W:35% D:31% L:34%} 31. Qxe3 {Eval: +0.00 Depth:
+15 Nodes: 31K NPS: 84K Clock: 0:10.8 Time: 0:00.5 W:34% D:32% L:34%} 31... Qf6
+{Eval: +0.04 Depth: 16 Nodes: 201K NPS: 207K Clock: 0:23.7 Time: 0:01.4 W:35%
+D:31% L:34%} 32. Kb1 {Eval: +0.00 Depth: 13 Nodes: 24K NPS: 83K Clock: 0:10.6
+Time: 0:01.2 W:34% D:32% L:34%} 32... Bd5 {Eval: -0.01 Depth: 17 Nodes: 152K
+NPS: 208K Clock: 0:23.4 Time: 0:01.3 W:34% D:32% L:34%} 33. Qe8+ {Eval: +0.00
+Depth: 11 Nodes: 11K NPS: 82K Clock: 0:10.7 Time: 0:00.8 W:34% D:32% L:34%}
+33... Kb7 {Eval: +0.20 Depth: 14 Nodes: 97K NPS: 206K Clock: 0:23.5 Time:
+0:00.8 W:38% D:29% L:33%} 34. Qe3 {Eval: +0.00 Depth: 14 Nodes: 35K NPS: 85K
+Clock: 0:11.2 Time: 0:00.5 W:34% D:32% L:34%} 34... Qd4 {Eval: -0.20 Depth: 16
+Nodes: 166K NPS: 204K Clock: 0:23.1 Time: 0:01.3 W:34% D:29% L:37%} 35. Qd3
+{Eval: +0.00 Depth: 11 Nodes: 26K NPS: 82K Clock: 0:11.7 Time: 0:00.4 W:34%
+D:32% L:34%} 35... Qe5 {Eval: +0.20 Depth: 18 Nodes: 255K NPS: 192K Clock:
+0:21.5 Time: 0:02.5 W:38% D:29% L:33%} 36. Nf3 {Eval: +0.00 Depth: 11 Nodes:
+35K NPS: 86K Clock: 0:12.2 Time: 0:00.5 W:34% D:32% L:34%} 36... Qe6 {Eval:
++0.20 Depth: 18 Nodes: 100K NPS: 207K Clock: 0:21.3 Time: 0:01.2 W:38% D:29%
+L:33%} 37. Ng5 {Eval: +0.10 Depth: 10 Nodes: 28K NPS: 84K Clock: 0:12.5 Time:
+0:00.6 W:36% D:30% L:34%} 37... Qe1+ {Eval: +0.28 Depth: 19 Nodes: 199K NPS:
+197K Clock: 0:20.9 Time: 0:01.4 W:39% D:27% L:34%} 38. Kb2 {Eval: +0.01 Depth:
+11 Nodes: 19K NPS: 80K Clock: 0:12.9 Time: 0:00.5 W:34% D:32% L:34%} 38... Qe5+
+{Eval: +0.10 Depth: 21 Nodes: 321K NPS: 190K Clock: 0:19.7 Time: 0:02.1 W:36%
+D:30% L:34%} 39. Qc3 {Eval: +0.00 Depth: 14 Nodes: 39K NPS: 84K Clock: 0:13.2
+Time: 0:00.7 W:34% D:32% L:34%} 39... Qe7 {Eval: +0.07 Depth: 16 Nodes: 115K
+NPS: 211K Clock: 0:19.7 Time: 0:01.0 W:35% D:31% L:34%} 40. Qe3 {Eval: +0.00
+Depth: 15 Nodes: 32K NPS: 84K Clock: 0:13.3 Time: 0:00.8 W:34% D:32% L:34%}
+40... Qd7 {Eval: +0.03 Depth: 17 Nodes: 248K NPS: 208K Clock: 0:18.8 Time:
+0:01.8 W:35% D:31% L:34%} 41. Qd2 {Eval: +0.00 Depth: 14 Nodes: 42K NPS: 84K
+Clock: 0:13.5 Time: 0:00.7 W:34% D:32% L:34%} 41... Bc6 {Eval: +0.07 Depth: 18
+Nodes: 286K NPS: 201K Clock: 0:18.1 Time: 0:01.7 W:35% D:31% L:34%} 42. Qf4
+{Eval: +0.00 Depth: 14 Nodes: 23K NPS: 82K Clock: 0:14.0 Time: 0:00.5 W:34%
+D:32% L:34%} 42... Qe7 {Eval: +0.07 Depth: 20 Nodes: 169K NPS: 190K Clock:
+0:17.9 Time: 0:01.2 W:35% D:31% L:34%} 43. Qf7 {Eval: +0.00 Depth: 14 Nodes:
+27K NPS: 86K Clock: 0:14.4 Time: 0:00.6 W:34% D:32% L:34%} 43... Qe5+ {Eval:
++0.07 Depth: 19 Nodes: 123K NPS: 180K Clock: 0:17.8 Time: 0:01.0 W:35% D:31%
+L:34%} 44. Kb1 {Eval: +0.00 Depth: 16 Nodes: 41K NPS: 87K Clock: 0:14.6 Time:
+0:00.7 W:34% D:32% L:34%} 44... Qe1+ {Eval: +0.07 Depth: 23 Nodes: 195K NPS:
+184K Clock: 0:17.2 Time: 0:01.6 W:35% D:31% L:34%} 45. Kb2 {Eval: +0.00 Depth:
+16 Nodes: 41K NPS: 87K Clock: 0:15.6 Time: 0:00.0 W:34% D:32% L:34%} 45... Qe5+
+{Eval: +0.07 Depth: 24 Nodes: 200K NPS: 184K Clock: 0:16.5 Time: 0:01.7 W:35%
+D:31% L:34%} 46. Kb1 {Eval: +0.00 Depth: 24 Nodes: 71K NPS: 89K Clock: 0:15.7
+Time: 0:00.8 W:34% D:32% L:34%} 46... Bd5 {Eval: +0.07 Depth: 24 Nodes: 111K
+NPS: 197K Clock: 0:16.4 Time: 0:01.0 W:35% D:31% L:34%} 47. Qxh7 {Eval: +0.00
+Depth: 16 Nodes: 30K NPS: 84K Clock: 0:16.1 Time: 0:00.6 W:34% D:32% L:34%}
+47... Qe1+ {Eval: +0.07 Depth: 24 Nodes: 152K NPS: 189K Clock: 0:15.9 Time:
+0:01.4 W:35% D:31% L:34%} 48. Kb2 {Eval: +0.00 Depth: 16 Nodes: 30K NPS: 84K
+Clock: 0:17.1 Time: 0:00.0 W:34% D:32% L:34%} 48... Qxf2 {Eval: +0.07 Depth: 23
+Nodes: 72K NPS: 193K Clock: 0:16.0 Time: 0:00.9 W:35% D:31% L:34%} 49. Qxg6
+{Eval: +0.00 Depth: 15 Nodes: 32K NPS: 87K Clock: 0:17.5 Time: 0:00.6 W:34%
+D:32% L:34%} 49... Qd4+ {Eval: +0.07 Depth: 23 Nodes: 193K NPS: 189K Clock:
+0:15.2 Time: 0:01.8 W:35% D:31% L:34%} 50. Kb1 {Eval: +0.00 Depth: 16 Nodes:
+30K NPS: 86K Clock: 0:17.7 Time: 0:00.7 W:34% D:32% L:34%} 50... Qg1+ {Eval:
++0.07 Depth: 25 Nodes: 230K NPS: 184K Clock: 0:14.2 Time: 0:01.9 W:35% D:31%
+L:34%} 51. Kb2 {Eval: +0.00 Depth: 16 Nodes: 30K NPS: 86K Clock: 0:18.7 Time:
+0:00.0 W:34% D:32% L:34%} 51... Qd4+ {Eval: +0.07 Depth: 24 Nodes: 34K NPS:
+171K Clock: 0:13.8 Time: 0:01.3 W:35% D:31% L:34%} 52. Kb1 {Eval: +0.00 Depth:
+22 Nodes: 79K NPS: 90K Clock: 0:18.4 Time: 0:01.3 W:34% D:32% L:34%} 52... Qg1+
+{Eval: +0.07 Depth: 27 Nodes: 98K NPS: 186K Clock: 0:13.3 Time: 0:01.5 W:35%
+D:31% L:34%} 53. Kb2 {Eval: +0.00 Depth: 22 Nodes: 79K NPS: 90K Clock: 0:19.4
+Time: 0:00.0 W:34% D:32% L:34%Eval: +0.07 Depth: 27 Nodes: 60K NPS: 184K Clock:
+0:12.6 Time: 0:01.7 W:35% D:31% L:34%} 1/2-1/2
+
