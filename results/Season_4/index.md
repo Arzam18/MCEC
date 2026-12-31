@@ -6,7 +6,7 @@
 
 | Stage | Status | Results |
 |---|---|---|
-| No stages added yet | — | — |
+| **New Comer** | Ongoing | [Standings and crosstable](./stages/new-comer.md) |
 
 ## Additional statistics
 
