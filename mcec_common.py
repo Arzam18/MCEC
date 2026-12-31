@@ -4,6 +4,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import tempfile
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -95,13 +97,64 @@ def stage_archive_dir(ctx: SeasonContext, folder_name: str) -> Path:
     return ctx.results_dir / "pgn_archive" / folder_name
 
 
+def _safe_pgn_member_name(archive: Path, member_name: str) -> str:
+    """Return a deterministic, collision-resistant filename for a PGN ZIP member."""
+    member = Path(member_name.replace("\\", "/"))
+    digest = hashlib.sha256(member_name.encode("utf-8")).hexdigest()[:10]
+    return f"{archive.stem}__{member.stem}__{digest}.pgn"
+
+
+def live_stage_pgn_files(stage_dir: Path):
+    """Return loose PGNs plus PGNs extracted from ZIPs into an OS temp cache.
+
+    ZIP archives are never unpacked into the Git repository. Only .pgn members are
+    read, and unsafe paths/directories are not extracted. The cache directory is
+    keyed by the archive SHA-256 so changed ZIP uploads cannot reuse stale files.
+    """
+    live = sorted(stage_dir.glob("*.pgn"), key=lambda p: p.name.casefold())
+    archives = sorted(stage_dir.glob("*.zip"), key=lambda p: p.name.casefold())
+    cache_root = Path(tempfile.gettempdir()) / "mcec_pgn_cache"
+
+    for archive in archives:
+        archive_hash = sha256_file(archive)
+        cache_dir = cache_root / archive_hash
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            with zipfile.ZipFile(archive, "r") as zf:
+                members = [
+                    info for info in zf.infolist()
+                    if not info.is_dir() and info.filename.lower().endswith(".pgn")
+                ]
+                if not members:
+                    print(f"WARNING: No .pgn files found in ZIP: {archive}")
+                for info in members:
+                    member_path = Path(info.filename.replace("\\", "/"))
+                    if member_path.is_absolute() or ".." in member_path.parts:
+                        raise ValueError(f"Unsafe ZIP member path: {info.filename}")
+                    if info.file_size > 2 * 1024 * 1024 * 1024:
+                        raise ValueError(f"PGN member is larger than 2 GiB: {info.filename}")
+                    destination = cache_dir / _safe_pgn_member_name(archive, info.filename)
+                    if not destination.exists() or destination.stat().st_size != info.file_size:
+                        with zf.open(info, "r") as source, destination.open("wb") as target:
+                            while True:
+                                chunk = source.read(1024 * 1024)
+                                if not chunk:
+                                    break
+                                target.write(chunk)
+                    live.append(destination)
+        except zipfile.BadZipFile as exc:
+            raise ValueError(f"Invalid PGN ZIP archive: {archive}") from exc
+
+    return sorted(live, key=lambda p: p.name.casefold())
+
+
 def stage_pgn_files(ctx: SeasonContext, stage_dir: Path):
     archived = sorted(stage_archive_dir(ctx, stage_dir.name).glob("*.pgn"))
     # Once archived, the frozen copy is the canonical source. This prevents a later
     # replacement/removal of working PGNs from changing the final statistics.
     if is_stage_completed(ctx, stage_dir.name) and archived:
         return archived
-    live = sorted(stage_dir.glob("*.pgn"))
+    live = live_stage_pgn_files(stage_dir)
     return live if live else archived
 
 
@@ -237,7 +290,7 @@ def validate_completed_stage_inputs(ctx: SeasonContext):
             continue
         archive_dir = stage_archive_dir(ctx, stage_dir.name)
         archived = {p.name: p for p in archive_dir.glob("*.pgn")} if archive_dir.exists() else {}
-        for live in stage_dir.glob("*.pgn"):
+        for live in live_stage_pgn_files(stage_dir):
             frozen = archived.get(live.name)
             if frozen is None:
                 raise RuntimeError(

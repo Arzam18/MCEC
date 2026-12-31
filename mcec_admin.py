@@ -7,13 +7,14 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
-from mcec_common import ROOT, get_context, stage_dirs, stage_title, sha256_file, write_json
+from mcec_common import (ROOT, get_context, stage_dirs, stage_title, sha256_file,
+                         write_json, live_stage_pgn_files)
 
 
 def archive_stage(ctx, stage_dir: Path, manifest: dict):
     archive_dir = ctx.results_dir / "pgn_archive" / stage_dir.name
     archive_dir.mkdir(parents=True, exist_ok=True)
-    source_files = sorted(stage_dir.glob("*.pgn"))
+    source_files = live_stage_pgn_files(stage_dir)
     archived_by_name = {p.name: p for p in archive_dir.glob("*.pgn")}
 
     for source in source_files:
@@ -91,7 +92,7 @@ def main():
         # or an existing frozen archive are treated as played stages.
         played = []
         for folder in stage_dirs(ctx):
-            has_live = any(folder.glob("*.pgn"))
+            has_live = bool(live_stage_pgn_files(folder))
             has_archive = any((ctx.results_dir / "pgn_archive" / folder.name).glob("*.pgn"))
             if has_live or has_archive:
                 played.append(folder)
@@ -106,7 +107,7 @@ def main():
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for stage_dir in stages_to_complete:
         # If this folder has no live PGN, it must already have an archived copy.
-        has_live = any(stage_dir.glob("*.pgn"))
+        has_live = bool(live_stage_pgn_files(stage_dir))
         existing_archive = any((ctx.results_dir / "pgn_archive" / stage_dir.name).glob("*.pgn"))
         if not has_live and not existing_archive:
             raise RuntimeError(
